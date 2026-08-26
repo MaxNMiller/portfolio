@@ -23,7 +23,6 @@
             <div class="work-head">
                 <p class="wk-eyebrow"><span>Selected work</span></p>
                 <h2 class="panel-title">My Work</h2>
-                <p class="work-lede">Gameplay systems, real-time graphics, and the software around them. Three disciplines, one habit: build the tool, then build the thing.</p>
             </div>
             <div class="work-mount" id="workMount"></div>
         </div>
@@ -107,9 +106,9 @@
         <div class="info-popup" id="infoPopup">
             <div class="info-popup-content">
                 <h3>GPU Flocking Simulation</h3>
-                <p>Every fish here is a <strong>boid</strong> — separation, alignment and cohesion, the classic artificial-life flocking rules. The whole flock is simulated on the <strong>GPU</strong>: position and velocity live in floating-point textures, and a compute pass rewrites all of them each frame.</p>
+                <p>Every fish here is a <strong>boid</strong>. The whole flock is simulated on the <strong>GPU</strong>: position and velocity live in floating-point textures, and a compute pass rewrites all of them each frame.</p>
                 <p>They're drawn in a single instanced draw call. A vertex shader orients each fish along its own velocity and swims its tail with a travelling sine wave, so nothing per-fish ever touches the CPU.</p>
-                <p>Move your cursor through the water — it drags a vortex behind it. Move slowly to gather the shoals, sweep quickly to scatter them, and watch the bioluminescence trail after you.</p>
+                <p>Move your cursor through the water and try clicking rapidly to attract the fish!</p>
                 <p class="info-readout" id="simReadout"></p>
                 <button class="info-close-button" id="infoCloseButton">Got it</button>
             </div>

@@ -609,7 +609,7 @@ window.WORK = {
             },
             {
               type: 'p',
-              text: 'The mailman license obstacle course was the worst of them, which makes it the useful one to write about. We call it the Cardboard Yard: stacked boxes, pallet bridges, and a floor covered in garbage bags. Nice to look at. Expensive to draw.'
+              text: 'The mailman license obstacle course was the worst of them, which makes it the useful one to write about. This level is covered in stacked boxes, pallet bridges, and a floor covered in garbage bag which is nice to look at but very expensive to draw.'
             },
             {
               type: 'image',
