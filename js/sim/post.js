@@ -9,15 +9,30 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
  * Chromatic aberration + film grain.
  *
  * Sits between bloom and output so it smears the bloom too, which is what makes
- * it read as camera glass rather than as a filter laid over the top. The grain
- * term replaces the animated SVG noise layer this revamp removed, at a fraction
- * of the cost and in linear space, so it stays subtle.
+ * it read as camera glass rather than as a filter laid over the top.
+ *
+ * The grain is MULTIPLICATIVE, which matters more than it sounds. This pass
+ * runs before OutputPass, so it works in linear light, and this scene is almost
+ * entirely near-black: the background is only (0, 0.006, 0.021) in linear.
+ * Additive grain of even a few hundredths is therefore larger than the signal
+ * it sits on, and the linear->sRGB encode downstream expands that difference
+ * dramatically — a +/-0.015 additive term lands as roughly +/-33/255 on screen,
+ * loudest precisely where the picture is darkest. That reads as television
+ * static over the whole page.
+ *
+ * Scaling the colour instead makes the grain proportional to the light already
+ * there, which is what film actually does — grain lives in the midtones and
+ * cannot exist in an unexposed black. It is zero at black by construction, so
+ * there is no threshold to tune and no way for it to creep back into the deep
+ * water.
  */
 const ChromaticShader = {
     uniforms: {
         tDiffuse: { value: null },
         uAmount: { value: 0.0030 },
-        uGrain: { value: 0.030 },
+        // Fractional modulation of the colour already there, not an absolute
+        // offset — see the note above.
+        uGrain: { value: 0.10 },
         uVignette: { value: 0.34 },
         uTime: { value: 0 }
     },
@@ -36,7 +51,16 @@ const ChromaticShader = {
         uniform float uTime;
         varying vec2 vUv;
 
-        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        // Hashed on integer pixel coordinates rather than scaled UVs, and
+        // without sin(). The sin-based hash is poorly distributed, and feeding
+        // it a smoothly varying value like vUv * 917 makes neighbouring pixels
+        // land on correlated inputs — the result is a structured moire that
+        // reads as a woven fabric laid over the picture rather than as grain.
+        float hash21(vec2 p) {
+            vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+            p3 += dot(p3, p3.yzx + 33.33);
+            return fract((p3.x + p3.y) * p3.z);
+        }
 
         void main() {
             vec2 d = vUv - 0.5;
@@ -50,7 +74,11 @@ const ChromaticShader = {
             c.b = texture2D(tDiffuse, vUv - off).b;
 
             c.rgb *= 1.0 - uVignette * r2;
-            c.rgb += (hash(vUv * 917.0 + fract(uTime) * 53.0) - 0.5) * uGrain;
+
+            // Multiplicative: scales what is already there, so a black pixel
+            // stays exactly black no matter what the noise value is.
+            float n = hash21(gl_FragCoord.xy + fract(uTime) * 311.7) - 0.5;
+            c.rgb *= 1.0 + n * uGrain;
 
             gl_FragColor = c;
         }
