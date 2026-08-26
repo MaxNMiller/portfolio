@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Max Miller — software engineer working across gameplay systems, real-time graphics, and full-stack software.">
     <title>Max Miller - Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/work.css">
 </head>
 <body>
     <svg style="position: absolute; width: 0; height: 0;">
@@ -35,354 +38,17 @@
         </div>
         <div class="projects-panel" id="projectsPanel">
             <button class="close-panel"></button>
-            <h2 class="panel-title">My Work</h2>
-            
-            <!-- Game Programming Section -->
-            <div class="work-section">
-                <h3 class="section-title">Game Programming</h3>
-                <div class="projects-grid">
-                    <div class="project-card" data-project="game1">
-                        <h3>Unsent</h3>
-                        <p>Learn about my time as co-founder and lead programmer of slimeware Games</p>
-                        <div class="tags">
-                            <span class="tag">Unreal Engine</span>
-                            <span class="tag">C++</span>
-                            <span class="tag">UE Blueprint</span>
-                        </div>
-                    </div>
-                    <div class="project-card" data-project="game2">
-                        <h3>CIE Reigns</h3>
-                        <p>Learn about my time leading an interactive software development project as an intern at CIE</p>
-                        <div class="tags">
-                            <span class="tag">Unity Engine</span>
-                            <span class="tag">C#</span>
-                        </div>
-                    </div>
-                    <div class="project-card" data-project="game3">
-                        <h3>Game Jams</h3>
-                        <p>Check out my Game Jam entries!</p>
-                        <div class="tags">
-                            <span class="tag">Unity Engine</span>
-                            <span class="tag">C#</span>
-                            <span class="tag">Game Jam</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="work-head">
+                <p class="wk-eyebrow"><span>Selected work</span></p>
+                <h2 class="panel-title">My Work</h2>
+                <p class="work-lede">Gameplay systems, real-time graphics, and the software around them. Three disciplines, one habit: build the tool, then build the thing.</p>
             </div>
-            
-            <!-- Shader Programming Section -->
-            <div class="work-section">
-                <h3 class="section-title">Shader Programming</h3>
-                <div class="projects-grid">
-                    <div class="project-card" data-project="shader1">
-                        <h3>World Painter</h3>
-                        <p>A framework for performant real-time painting of 3d worlds in Unity. Finalist in the intercollegiate competition JoyArt 2025</p>
-                        <div class="tags">
-                            <span class="tag">HLSL</span>
-                            <span class="tag">Unity Engine</span>
-                            <span class="tag">Technical Art</span>
-                        </div>
-                    </div>
-                    <div class="project-card" data-project="shader2">
-                        <h3>Audio Based Glitch Shader</h3>
-                        <p>A shader that procedurally distorts meshes based on the volume </p>
-                        <div class="tags">
-                            <span class="tag">HLSL</span>
-                            <span class="tag">Unity</span>
-                            <span class="tag">Audio Visual</span>
-                        </div>
-                    </div>
-                    <div class="project-card" data-project="shader3">
-                        <h3>BOIDs Compute Shader</h3>
-                        <p> wildlife simulation made in Unity that leverages compute shaders to mimic the behavior of schooling fish in real time.</p>
-                        <div class="tags">
-                            <span class="tag">HLSL</span>
-                            <span class="tag">Unity</span>
-                            <span class="tag">GPU Optimization</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Software Engineering Section -->
-            <div class="work-section">
-                <h3 class="section-title">Software Engineering</h3>
-                <div class="projects-grid">
-                    <div class="project-card" data-project="software1">
-                        <h3>Coming Soon</h3>
-                        <p>~</p>
-                        <div class="tags">
-                            <span class="tag">Mobile</span>
-                            <span class="tag">React Native</span>
-                            <span class="tag">AI</span>
-                        </div>
-                    </div>
-                    <div class="project-card" data-project="software2">
-                        <h3>Coming Soon</h3>
-                        <p>~</p>
-                        <div class="tags">
-                            <span class="tag">D3.js</span>
-                            <span class="tag">React</span>
-                            <span class="tag">Node.js</span>
-                        </div>
-                    </div>
-                    <div class="project-card" data-project="software3">
-                        <h3>Coming Soon</h3>
-                        <p>~</p>
-                        <div class="tags">
-                            <span class="tag">AWS</span>
-                            <span class="tag">Terraform</span>
-                            <span class="tag">Docker</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="work-mount" id="workMount"></div>
         </div>
-        
-        <!-- Project Detail Pages -->
-        <div class="project-detail-container">
-            <!-- Game Projects -->
-            <div class="project-detail" id="game1-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>Unsent</h2>
-                    <div class="project-media">
-                        <img src="img/projects/unsent.jpg" alt="Unsent Game Screenshot">
-                    </div>
-                    <div class="project-description" data-markdown-file="content/projects/game1.md">
-                        <!-- Markdown content will be loaded here -->
-                    </div>
-                </div>
-            </div>
-            
-            <div class="project-detail" id="game2-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>CIE Reigns</h2>
-                    <div class="project-media">
-                        <img src="img/projects/cie-reigns.jpg" alt="CIE Reigns Screenshot">
-                    </div>
-                    <div class="project-description" data-markdown-file="content/projects/game2.md">
-                        <!-- Markdown content will be loaded here -->
-                    </div>
-                </div>
-            </div>
-            
-            <div class="project-detail" id="game3-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>Game Jam Portfolio</h2>
-                    <div class="game-jams-intro">
-                        <p>Game jams are rapid game development events where participants create games in a short timeframe, typically 24-72 hours. These events have fostered my creativity, problem-solving, and collaboration under tight constraints.</p>
-                    </div>
-                    
-                    <div class="game-jams-grid">
-                        <!-- Game Jam 1 -->
-                        <div class="game-jam-card">
-                            <div class="game-jam-image">
-                                <img src="img/projects/Roof-Access.png" alt="Roof Access">
-                                <div class="game-jam-date">Febuary 2024</div>
-                            </div>
-                            <div class="game-jam-content">
-                                <h3>Roof Access</h3>
-                                <div class="game-jam-event">Clark IGDA Febuary Frenzy 2024</div>
-                                <p>A Doom-Like FPS made in 48 hours</p>
-                                <div class="game-jam-tags">
-                                    <span class="tag">Unity</span>
-                                    <span class="tag">C#</span>
-                                    <span class="tag">HLSL</span>
-                                </div>
-                                <div class="game-jam-links">
-                                    <a href="#" class="game-jam-link">Play Game</a>
-                                    <a href="#" class="game-jam-link">Source Code</a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Game Jam 2 -->
-                        <div class="game-jam-card">
-                            <div class="game-jam-image">
-                                <img src="img/projects/placeholder.jpg" alt="Coming Soon">
-                                <div class="game-jam-date">Coming Soon</div>
-                            </div>
-                            <div class="game-jam-content">
-                                <h3>Coming Soon</h3>
-                                <div class="game-jam-event">Future Game Jam</div>
-                                <p>~ Game jam entry under construction ~</p>
-                                <div class="game-jam-tags">
-                                    <span class="tag">TBD</span>
-                                </div>
-                                <div class="game-jam-links">
-                                    <a href="#" class="game-jam-link disabled">Play Game</a>
-                                    <a href="#" class="game-jam-link disabled">Source Code</a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Game Jam 3 -->
-                        <div class="game-jam-card">
-                            <div class="game-jam-image">
-                                <img src="img/projects/placeholder.jpg" alt="Coming Soon">
-                                <div class="game-jam-date">Coming Soon</div>
-                            </div>
-                            <div class="game-jam-content">
-                                <h3>Coming Soon</h3>
-                                <div class="game-jam-event">Future Game Jam</div>
-                                <p>~ Game jam entry under construction ~</p>
-                                <div class="game-jam-tags">
-                                    <span class="tag">TBD</span>
-                                </div>
-                                <div class="game-jam-links">
-                                    <a href="#" class="game-jam-link disabled">Play Game</a>
-                                    <a href="#" class="game-jam-link disabled">Source Code</a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Game Jam 4 -->
-                        <div class="game-jam-card">
-                            <div class="game-jam-image">
-                                <img src="img/projects/placeholder.jpg" alt="Coming Soon">
-                                <div class="game-jam-date">Coming Soon</div>
-                            </div>
-                            <div class="game-jam-content">
-                                <h3>Coming Soon</h3>
-                                <div class="game-jam-event">Future Game Jam</div>
-                                <p>~ Game jam entry under construction ~</p>
-                                <div class="game-jam-tags">
-                                    <span class="tag">TBD</span>
-                                </div>
-                                <div class="game-jam-links">
-                                    <a href="#" class="game-jam-link disabled">Play Game</a>
-                                    <a href="#" class="game-jam-link disabled">Source Code</a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Game Jam 5 -->
-                        <div class="game-jam-card">
-                            <div class="game-jam-image">
-                                <img src="img/projects/placeholder.jpg" alt="Coming Soon">
-                                <div class="game-jam-date">Coming Soon</div>
-                            </div>
-                            <div class="game-jam-content">
-                                <h3>Coming Soon</h3>
-                                <div class="game-jam-event">Future Game Jam</div>
-                                <p>~ Game jam entry under construction ~</p>
-                                <div class="game-jam-tags">
-                                    <span class="tag">TBD</span>
-                                </div>
-                                <div class="game-jam-links">
-                                    <a href="#" class="game-jam-link disabled">Play Game</a>
-                                    <a href="#" class="game-jam-link disabled">Source Code</a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Game Jam 6 -->
-                        <div class="game-jam-card">
-                            <div class="game-jam-image">
-                                <img src="img/projects/placeholder.jpg" alt="Coming Soon">
-                                <div class="game-jam-date">Coming Soon</div>
-                            </div>
-                            <div class="game-jam-content">
-                                <h3>Coming Soon</h3>
-                                <div class="game-jam-event">Future Game Jam</div>
-                                <p>~ Game jam entry under construction ~</p>
-                                <div class="game-jam-tags">
-                                    <span class="tag">TBD</span>
-                                </div>
-                                <div class="game-jam-links">
-                                    <a href="#" class="game-jam-link disabled">Play Game</a>
-                                    <a href="#" class="game-jam-link disabled">Source Code</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Shader Projects -->
-            <div class="project-detail" id="shader1-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>World Painter</h2>
-                    <div class="project-media">
-                        <img src="img/projects/Shader1.png" alt="World Painter Screenshot">
-                    </div>
-                    <div class="project-description" data-markdown-file="content/projects/shader1.md">
-                        <!-- Markdown content will be loaded here -->
-                    </div>
-                </div>
-            </div>
-            
-            <div class="project-detail" id="shader2-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>Audio Based Glitch Shader</h2>
-                    <div class="project-media">
-                        <img src="img/projects/Shader2.png" alt="Audio Glitch Shader Screenshot">
-                    </div>
-                    <div class="project-description" data-markdown-file="content/projects/shader2.md">
-                        <!-- Markdown content will be loaded here -->
-                    </div>
-                </div>
-            </div>
-            
-            <div class="project-detail" id="shader3-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>BOIDs Compute Shader</h2>
-                    <div class="project-media">
-                        <img src="img/projects/Shader3.png" alt="Particle Systems Screenshot">
-                    </div>
-                    <div class="project-description" data-markdown-file="content/projects/shader3.md">
-                        <!-- Markdown content will be loaded here -->
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Software Projects -->
-            <div class="project-detail" id="software1-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>Marine Life Tracker</h2>
-                    <div class="project-media">
-                        <img src="img/projects/marine-tracker.jpg" alt="Marine Life Tracker Screenshot">
-                    </div>
-                    <div class="project-description" data-markdown-file="content/projects/software1.md">
-                        <!-- Markdown content will be loaded here -->
-                    </div>
-                </div>
-            </div>
-            
-            <div class="project-detail" id="software2-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>Data Visualization Platform</h2>
-                    <div class="project-media">
-                        <img src="img/projects/data-viz.jpg" alt="Data Visualization Platform Screenshot">
-                    </div>
-                    <div class="project-description" data-markdown-file="content/projects/software2.md">
-                        <!-- Markdown content will be loaded here -->
-                    </div>
-                </div>
-            </div>
-            
-            <div class="project-detail" id="software3-detail">
-                <button class="close-detail"></button>
-                <div class="project-detail-content">
-                    <h2>Cloud Infrastructure</h2>
-                    <div class="project-media">
-                        <img src="img/projects/cloud-infra.jpg" alt="Cloud Infrastructure Diagram">
-                    </div>
-                    <div class="project-description" data-markdown-file="content/projects/software3.md">
-                        <!-- Markdown content will be loaded here -->
-                    </div>
-                </div>
-            </div>
-        </div>
-        
+
+        <!-- Project detail views are rendered from js/data/projects.js -->
+        <div class="project-detail-container"></div>
+
         <div class="about-panel" id="aboutPanel">
             <button class="close-panel"></button>
             <h2 class="panel-title">About Me</h2>
@@ -429,8 +95,9 @@
         </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="js/boids.js"></script>
+    <script src="js/data/projects.js"></script>
+    <script src="js/work.js"></script>
     <script src="js/main.js"></script>
 
     <!-- Info button for boids explanation -->

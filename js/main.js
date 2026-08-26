@@ -214,9 +214,15 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Animation loop with performance optimization
     let frameCount = 0;
+    let simulationPaused = false;   // set while a panel covers the canvas
+
     function animate() {
         requestAnimationFrame(animate);
-        
+
+        // The canvas is hidden behind an open panel; rendering it anyway
+        // starves the main thread and makes panel transitions stutter.
+        if (simulationPaused) return;
+
         // Update scene
         update();
         
@@ -257,17 +263,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const navButtons = document.querySelectorAll('.nav-button');
     const closePanelButtons = document.querySelectorAll('.close-panel');
     
+    let pauseTimer = null;
+
     function showPanel(panel) {
+        // Hide any open panels first — this clears the canvas fade, so it has
+        // to happen before we set it, or switching panels flashes the fish back.
+        hideAllPanels();
+
         // Fade out the fish animation
         document.getElementById('fishCanvas').classList.add('fadeout');
-        
-        // Hide any open panels first
-        hideAllPanels();
         
         // Show the requested panel
         setTimeout(() => {
             panel.classList.add('active');
         }, 300);
+
+        document.body.classList.add('panel-open');
+
+        // Stop simulating once the canvas has finished fading (0.8s in CSS).
+        clearTimeout(pauseTimer);
+        pauseTimer = setTimeout(() => { simulationPaused = true; }, 900);
     }
     
     function hideAllPanels() {
@@ -277,8 +292,21 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Fade the fish animation back in
         document.getElementById('fishCanvas').classList.remove('fadeout');
+        document.body.classList.remove('panel-open');
+
+        clearTimeout(pauseTimer);
+        if (simulationPaused) {
+            simulationPaused = false;
+            lastTime = performance.now();   // avoid one huge delta on resume
+        }
     }
     
+    // Shared panel controls (js/work.js uses these for #work/<id> deep links)
+    window.Portfolio = {
+        showWork: function () { showPanel(projectsPanel); },
+        hidePanels: hideAllPanels
+    };
+
     // Add event listeners to navigation buttons
     navButtons.forEach((button, index) => {
         button.addEventListener('click', () => {
@@ -332,6 +360,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
+    // Escape closes an open panel. A case study, if one is open, is closed
+    // first by js/work.js, which stops the event before it reaches here.
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') hideAllPanels();
+    });
+
     // Handle form submission
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
@@ -357,71 +391,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
-    // Project detail functionality
-    const projectCards = document.querySelectorAll('.project-card');
-    const projectDetails = document.querySelectorAll('.project-detail');
-    const closeDetailButtons = document.querySelectorAll('.close-detail');
-    
-    // Function to load and render markdown content
-    async function loadMarkdownContent(element) {
-        const markdownFile = element.getAttribute('data-markdown-file');
-        if (!markdownFile) return;
-        
-        try {
-            const response = await fetch(markdownFile);
-            if (!response.ok) {
-                throw new Error(`Failed to load markdown file: ${markdownFile}`);
-            }
-            
-            const markdownText = await response.text();
-            // Use the marked library to convert markdown to HTML
-            element.innerHTML = marked.parse(markdownText);
-        } catch (error) {
-            console.error('Error loading markdown:', error);
-            element.innerHTML = `<p>Error loading content. Please try again later.</p>`;
-        }
-    }
-    
-    // Function to show project detail
-    function showProjectDetail(projectId) {
-        const detailElement = document.getElementById(`${projectId}-detail`);
-        if (detailElement) {
-            // Load markdown content if it hasn't been loaded yet
-            const descriptionElement = detailElement.querySelector('.project-description');
-            if (descriptionElement && descriptionElement.innerHTML.trim() === '<!-- Markdown content will be loaded here -->') {
-                loadMarkdownContent(descriptionElement);
-            }
-            
-            detailElement.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent scrolling behind the detail page
-        }
-    }
-    
-    // Function to hide all project details
-    function hideAllProjectDetails() {
-        projectDetails.forEach(detail => {
-            detail.classList.remove('active');
-        });
-        document.body.style.overflow = ''; // Restore scrolling
-    }
-    
-    // Add click event listeners to project cards
-    projectCards.forEach(card => {
-        card.addEventListener('click', () => {
-            const projectId = card.getAttribute('data-project');
-            showProjectDetail(projectId);
-        });
-    });
-    
-    // Add click event listeners to close buttons
-    closeDetailButtons.forEach(button => {
-        button.addEventListener('click', hideAllProjectDetails);
-    });
-    
-    // Close project detail when clicking escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            hideAllProjectDetails();
-        }
-    });
+    // Project cards, category sections, and case-study views are rendered
+    // from js/data/projects.js by js/work.js.
 });
