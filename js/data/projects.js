@@ -147,12 +147,13 @@ window.WORK = {
       id: 'unsent',
       category: 'games',
       title: 'Unsent',
-      summary: 'A 3D platformer built in Unreal Engine. I led the prototype that secured our initial funding, and now serve as co-founder.',
-      year: '2023 — Present',
-      role: 'Co-founder & Lead Programmer',
+      summary: 'A 3D platformer built in Unreal Engine. I led the programming team on the prototype that secured our initial funding.',
+      year: '2024 — 2025',
+      role: 'Lead Programmer & Technical Artist',
       org: 'SlimeWare Games',
-      stack: ['Unreal Engine', 'C++', 'Blueprint', 'Jira'],
+      stack: ['Unreal Engine', 'C++', 'Blueprint', 'Jira', 'Perforce'],
       featured: true,
+      links: [{ label: 'Steam page', href: 'https://store.steampowered.com/app/3621930/Unsent/' }],
       // cover: { src: 'img/projects/covers/unsent-1200.jpg', alt: 'Unsent gameplay', fit: 'cover', focal: '50% 45%' },
       body: [
         { type: 'h', text: 'Overview' },
@@ -162,7 +163,7 @@ window.WORK = {
         },
         {
           type: 'p',
-          text: 'I now serve as a **co-founder** of the company, where I continue developing *Unsent* while also providing technical consultation to SlimeWare and its business partners.'
+          text: 'From April 2024 to May 2025 I was **Lead Programmer & Technical Artist**, working across gameplay, tools, and environment optimization. The tech art side is written up in *The Graphics / Technical Art of Unsent*.'
         },
         { type: 'h', text: 'Role & Responsibilities' },
         {
@@ -179,30 +180,36 @@ window.WORK = {
     },
 
     {
-      id: 'cie-reigns',
-      category: 'games',
-      title: 'CIE Reigns',
-      summary: 'A decision-driven interactive experience built in Unity, developed as an intern lead at the Center for Innovation & Entrepreneurship.',
-      year: '2023',
-      role: 'Project Lead & Programmer',
-      org: 'CIE Internship',
-      stack: ['Unity Engine', 'C#'],
-      // cover: { src: 'img/projects/covers/cie-reigns-1200.jpg', alt: 'CIE Reigns screenshot', fit: 'cover' },
+      id: 'cie-optimization',
+      category: 'graphics',
+      title: 'Shader Optimization at the Center for Israel Education',
+      summary: 'Refactored legacy shaders to boost real-time rendering performance by 31% on resource-constrained hardware.',
+      year: '2024 — 2025',
+      role: 'Graphics & Optimization Engineer Intern',
+      org: 'Center for Israel Education',
+      stack: ['HLSL', 'RenderDoc', 'Optimization'],
       body: [
         { type: 'h', text: 'Overview' },
         {
           type: 'p',
-          text: 'As an intern at the Center for Innovation & Entrepreneurship, I led an interactive software development project built in Unity with C#.'
+          text: 'From December 2024 to July 2025 I was a graphics and optimization intern at the **Center for Israel Education**. The project had to run on resource-constrained hardware, and legacy shaders written by a previous engineer were holding the frame rate back.'
+        },
+        { type: 'h', text: 'What I did' },
+        {
+          type: 'ul',
+          items: [
+            '**Found the bottleneck in RenderDoc.** Stepping through a frame showed the legacy shaders sampling four textures per pixel, three of them grayscale masks.',
+            '**Packed the masks into one texture.** The three grayscale masks went into the R, G and B channels of a single texture, which cut the texture samples per pixel in half for everything using those shaders.',
+            '**Documented the fix.** I worked with cross-functional team leads to write up the optimization and standardize asset performance guidelines, so new content would not reintroduce the problem.'
+          ]
+        },
+        { type: 'h', text: 'Results' },
+        {
+          type: 'ul',
+          items: [
+            '**31% better real-time rendering performance**, measured on the target hardware.'
+          ]
         }
-        /* Fill in the write-up by adding blocks here, for example:
-
-        { type: 'h', text: 'Role & Responsibilities' },
-        { type: 'ul', items: [
-            'What you owned',
-            'What you built'
-        ] },
-        { type: 'video', provider: 'youtube', id: 'VIDEO_ID', caption: 'Demo' },
-        */
       ]
     },
 
@@ -287,7 +294,7 @@ window.WORK = {
         { type: 'h', text: 'Under the Hood: Building a Real-Time Shader Playground' },
         {
           type: 'p',
-          text: 'Building a visual scripting tool for the iPad requires balancing a complex data model with an intuitive, highly tactile user interface. I structured the development process into five distinct phases, leveraging an agentic workflow to rapidly iterate on the architecture.'
+          text: 'Building a visual scripting tool for the iPad requires balancing a complex data model with an intuitive, highly tactile user interface. I designed and built the core myself: the node graph, the MSL code generator, and the asynchronous compile pipeline. Apple encouraged AI assistance this year, and I used an agentic workflow where it saved the most time, mostly on the SwiftUI interface, which is not my strongest area.'
         },
         {
           type: 'image',
@@ -351,6 +358,10 @@ window.WORK = {
           type: 'p',
           text: 'By keeping the generation purely string-based and offloading compilation to background threads, the SwiftUI layer remains entirely decoupled from the rendering pipeline. The result is a tactile, 60 FPS editing experience where users see their math visually manifest on screen the moment they snap a wire into place.'
         },
+        {
+          type: 'p',
+          text: 'The biggest lesson from working with AI tools: don’t let them test their own work. The generated tests passed but missed real interactions, so I tested the tricky cases by hand.'
+        },
 
         { type: 'h', text: 'Sparking Creativity' },
         {
@@ -391,9 +402,9 @@ window.WORK = {
       category: 'graphics',
       title: 'The Graphics / Technical Art of Reel Tiny',
       summary: 'Two shader systems and a pipeline tool for a fishing game: glass that genuinely magnifies what is behind it, one master material that skins every fish species, and a Maya validator that catches rig mismatches before they reach Unity.',
-      role: 'Technical Artist',
-      // org: 'Red Rabbit Games',   // uncomment / correct if you want it in the rail
-      // year: '2025',
+      role: 'Lead Programmer & Technical Artist',
+      org: 'Red Rabbit Games',
+      year: '2025 — 2026',
       stack: ['Unity 6', 'URP', 'HLSL', 'Maya (Python)', 'Technical Art'],
       cover: {
         src:   'img/projects/covers/reel-tiny-cover.jpg',
@@ -401,7 +412,7 @@ window.WORK = {
         fit:   'contain',
         ratio: '616 / 353'
       },
-      // links: [{ label: 'Steam page', href: 'https://store.steampowered.com/...' }],
+      links: [{ label: 'Steam page', href: 'https://store.steampowered.com/app/4194890/Reel_Tiny/' }],
 
       posts: [
 
@@ -412,7 +423,11 @@ window.WORK = {
           body: [
             {
               type: 'p',
-              text: 'Glass bottles are among the many human items that make up the world of Reel Tiny. The art team tasked me to make it so the glass actually magnifies what’s behind it, the way real curved glass does, instead of reading as tinted plastic with a shine on it. That sounds like a small ask — after all, URP gives you transparency for free. However, what it doesn’t give you is optics, and my first attempt at faking them failed in a way that taught me more than if it had just worked.'
+              text: 'Glass bottles are among the many human items that make up the world of Reel Tiny. The art team asked for a fun-house feel on the glass. I read that as distortion, and my first pass warped the background based on the viewing angle. When I showed it to them, it wasn’t what they meant. I asked for references, and it turned out they wanted the glass to actually magnify what’s behind it, the way real curved glass does, instead of reading as tinted plastic with a shine on it. Now I ask for a reference before building, not after.'
+            },
+            {
+              type: 'p',
+              text: 'Magnification sounds like a small ask — after all, URP gives you transparency for free. However, what it doesn’t give you is optics, and my distortion approach couldn’t get there in a way that taught me more than if it had just worked.'
             },
 
             { type: 'h', text: 'Under the hood' },
@@ -502,6 +517,10 @@ window.WORK = {
             {
               type: 'p',
               text: 'Reel Tiny has a lot of fish species, and I was never going to hand-author a bespoke shader graph for each one. What I wanted instead was one flexible material that a texture artist could reskin without ever opening HLSL, and that could also handle the specific thing this game needed: the moment a fish clears the water and actually resolves into a fully detailed creature in front of you. That second part is the reason I ended up writing `StylizedMasterShader` from scratch instead of grabbing something off the Asset Store.'
+            },
+            {
+              type: 'p',
+              text: 'There was a second reason. Both of our artists came from Unreal and were used to its stacked-map, roughness-based workflow. Rather than retrain them on Unity’s smoothness-based Lit shader, I built the master shader to take textures the Unreal way, and it became the standard master material for the game’s environment art. The fish, covered here, are where it has to do the most.'
             },
 
             { type: 'h', text: 'Under the hood' },
@@ -626,9 +645,10 @@ window.WORK = {
       category: 'graphics',
       title: 'The Graphics / Technical Art of Unsent',
       summary: 'Two optimization passes that got a physics platformer to a locked 60 FPS: a geometry rebuild around instancing and HLOD proxies, and a move off fully dynamic lighting onto a hybrid bake.',
-      year: '2023 — Present',
-      role: 'Technical Artist',
+      year: '2024 — 2025',
+      role: 'Lead Programmer & Technical Artist',
       org: 'SlimeWare Games',
+      links: [{ label: 'Steam page', href: 'https://store.steampowered.com/app/3621930/Unsent/' }],
       stack: ['Unreal Engine 5.4', 'Unreal Insights', 'RenderDoc', 'GPU Lightmass', 'Technical Art'],
       cover: {
         src:   'img/projects/covers/unsent-cover.jpg',
@@ -646,7 +666,11 @@ window.WORK = {
           body: [
             {
               type: 'p',
-              text: 'Unsent is a physics platformer, so framerate isn’t a comfort feature. When frame time wobbles, jumps land differently than the player expected and they blame the controls. Getting the whole game to a stable 60 meant profiling every level and fixing whatever that particular level was doing wrong.'
+              text: 'Unsent is a physics platformer, so framerate isn’t a comfort feature. When frame time wobbles, jumps land differently than the player expected and they blame the controls. Getting the whole game to a stable 60 on our minimum target, the **Steam Deck**, and on consoles meant profiling every level and fixing whatever that particular level was doing wrong.'
+            },
+            {
+              type: 'p',
+              text: '**My part:** I led this pass. I built the profiling setup, diagnosed the bottlenecks, and planned and carried out the geometry fixes below.'
             },
             {
               type: 'p',
@@ -663,7 +687,7 @@ window.WORK = {
             { type: 'h', text: 'Under the hood' },
             {
               type: 'p',
-              text: 'We took reproducible captures before touching anything. Unreal Insights and RenderDoc ended up describing the same problem from opposite ends.'
+              text: 'Before touching anything, I made the captures reproducible. I placed camera splines through the worst spots I found with `stat unit` and recorded Unreal Insights traces along them, so every fix was measured on the same path. Insights and RenderDoc ended up describing the same problem from opposite ends.'
             },
             {
               type: 'ul',
@@ -676,7 +700,7 @@ window.WORK = {
             { type: 'h', text: 'Deep dive: HISM, HLODs, and culling' },
             {
               type: 'p',
-              text: 'Almost everything in the yard is the same handful of meshes repeated, which is the good news, because Unreal already has answers for repetition. We rebuilt the level’s geometry around three of them, in this order:'
+              text: 'Almost everything in the yard is the same handful of meshes repeated, which is the good news, because Unreal already has answers for repetition. I rebuilt the level’s geometry around three of them, in this order:'
             },
             {
               type: 'steps',
@@ -708,6 +732,10 @@ window.WORK = {
             {
               type: 'p',
               text: 'None of this is clever. It’s the standard Unreal toolset applied in a sensible order, and the only reason we knew which order was the profiling. The real win is that once the Cardboard Yard was sorted we had a pipeline, and every other level in Unsent got the same treatment without the guesswork.'
+            },
+            {
+              type: 'p',
+              text: 'The part that didn’t stick on its own was instancing. Artists kept placing new props as individual actors, and written documentation only went so far. Next time I’d catch it with a validation check instead of a reminder.'
             }
           ]
         },
@@ -719,7 +747,11 @@ window.WORK = {
           body: [
             {
               type: 'p',
-              text: 'Unsent is going for something in the neighborhood of *Psychonauts*: saturated, exaggerated, obviously not trying to be realistic. We started in Unreal 5.4 with fully dynamic lighting because it meant never waiting on a bake, and for a while that was the right call. Then the levels grew into large connected hubs and the framerate went with them.'
+              text: 'Unsent is going for something in the neighborhood of *Psychonauts*: saturated, exaggerated, obviously not trying to be realistic. We started in Unreal 5.4 with fully dynamic lighting because it meant never waiting on a bake, and for a while that was the right call. Then the levels grew into large connected hubs and the framerate went with them, well short of 60 on the Steam Deck.'
+            },
+            {
+              type: 'p',
+              text: '**My part:** I profiled the problem, proposed the hybrid bake and demoed it to the art team to get their buy-in, and built the light-baking tool below so artists could fix bake issues quickly.'
             },
             {
               type: 'p',
@@ -762,12 +794,26 @@ window.WORK = {
               ]
             },
             {
+              type: 'p',
+              text: 'Getting the bake to look right was the hard part. Most problems came from Unreal’s auto-generated lightmap UVs: the padding between islands was too small for the resolution a mesh ended up baking at, so light bled across seams and shadows came out blotchy. Finding out used to mean rebuilding the whole level.'
+            },
+            {
               type: 'video',
               src: 'video/unsent-lightmap-tool.mp4',
               poster: 'img/projects/covers/unsent-lightmap-tool-poster.jpg',
               ratio: '1280 / 622',
               wide: true,
               caption: 'An editor utility widget I built for the lighting pass. Select one mesh, override its lightmap resolution, and test bake just that mesh instead of rebuilding the level, with Unreal’s Lightmap Density view mode showing the result immediately. Here the plant pot goes from an average resolution of 16 to 64.'
+            },
+
+            { type: 'h', text: 'Keeping the grass' },
+            {
+              type: 'p',
+              text: 'The outdoor level had a lot of grass, and one of our artists wanted to keep all of it. For them, cutting it meant losing what made the space feel alive, and that was fair. It was also costing us frame time on the Steam Deck, where smooth platforming came first. Instead of just cutting it, I sat down with them, showed them the profile so we were looking at the same numbers, and asked what the grass was actually doing for the scene.'
+            },
+            {
+              type: 'p',
+              text: 'It mattered most near the player. So we kept it, tied the density to the game’s performance mode, and only animated grass close to the player with World Position Offset, so distant grass stopped paying for animation. Since then, we look at cost together early, before anyone has spent a week on something.'
             },
 
             { type: 'h', text: 'Results' },
