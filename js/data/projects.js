@@ -390,11 +390,11 @@ window.WORK = {
       id: 'reel-tiny',
       category: 'graphics',
       title: 'The Graphics / Technical Art of Reel Tiny',
-      summary: 'Two shader systems for a fishing game: glass that genuinely magnifies what is behind it, and one master material that skins every fish species and animates its own catch reveal.',
+      summary: 'Two shader systems and a pipeline tool for a fishing game: glass that genuinely magnifies what is behind it, one master material that skins every fish species, and a Maya validator that catches rig mismatches before they reach Unity.',
       role: 'Technical Artist',
       // org: 'Red Rabbit Games',   // uncomment / correct if you want it in the rail
       // year: '2025',
-      stack: ['Unity 6', 'URP', 'HLSL', 'Technical Art'],
+      stack: ['Unity 6', 'URP', 'HLSL', 'Maya (Python)', 'Technical Art'],
       cover: {
         src:   'img/projects/covers/reel-tiny-cover.jpg',
         alt:   'Reel Tiny key art — a small creature fishing from a wooden dock',
@@ -573,6 +573,47 @@ window.WORK = {
             {
               type: 'p',
               text: 'The deferred-path support was built before I actually needed it, on the bet that switching render paths later shouldn’t mean rewriting the fish shader from scratch. I’d like to eventually drive a second material property the same way `_RevealAmount` is driven — maybe a wetness or bruise term that reacts to how a fight went — using the exact same “script sets one float, the whole surface responds” pattern. Once you have one property doing real work like this, it’s hard not to look for the next one.'
+            }
+          ]
+        },
+
+        {
+          id: 'joint-validator',
+          title: 'Catching rig mismatches before they reach Unity: a joint-name validator in Maya',
+          dek: 'Two contractors, two countries, and a skeleton that kept not matching its animations.',
+          body: [
+            {
+              type: 'p',
+              text: 'Reel Tiny’s rigger and animator were both contractors, living in different countries with a time difference and a language barrier between them. One problem kept coming back. The joint names on the rigger’s skeleton didn’t match what the animator’s clips expected, and we usually found out once the FBX was already in Unity. Fixing it meant another round of messages and calls across time zones.'
+            },
+
+            { type: 'h', text: 'Under the hood' },
+            {
+              type: 'ul',
+              items: [
+                'I wrote the naming standard before any code, so both contractors had one convention to work to and the tool had something concrete to check against.',
+                'The tool is Python on `maya.cmds`. It walks the skeleton and pattern-matches every joint name against the standard.',
+                'It runs inside Maya, before export, so a bad name gets caught before an FBX goes anywhere near Unity.',
+                'It flags. It doesn’t fix. You get a list of the joints that are off, and the artist renames them.'
+              ]
+            },
+
+            { type: 'h', text: 'Why flag instead of auto-rename' },
+            {
+              type: 'p',
+              text: 'My first idea was to have it rename joints automatically, and I talked myself out of it. Some names were so far off that any match would have been a guess. A wrong guess is the worst outcome here, because it looks fine in Maya and only breaks once it’s in Unity. Auto-matching would also have meant editing the tool every time we added a character. And I liked that flagging made both contractors learn the standard. A tool that quietly fixes things doesn’t teach anyone anything.'
+            },
+
+            { type: 'h', text: 'What this got us in practice' },
+            {
+              type: 'p',
+              text: 'Both of them used it for the rest of the project. It’s a small script, but it kept catching mismatches that would otherwise have turned into another cross-time-zone thread. If I took one thing away from it, it’s that a problem caught in Maya is a lot cheaper than the same problem caught in the engine.'
+            },
+
+            { type: 'h', text: 'Where this goes next' },
+            {
+              type: 'p',
+              text: 'I keep thinking about how well this would work on environment content. Modular kits break in predictable ways: pivots off the snap point, dimensions off the grid, unfrozen transforms, badly named collision, material slots that don’t match the library. All of that can be checked before export. The one thing I’d add is a suggested fix, where the tool proposes the closest valid name and the artist accepts it with a click. Still a human decision, just less typing.'
             }
           ]
         }
