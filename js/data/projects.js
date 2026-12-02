@@ -29,6 +29,8 @@
    featured  bool     Optional. Spans two columns with a wider hero image.
    status    string   Optional. 'wip' renders a quiet placeholder tile that
                       is not clickable. Omit for normal projects.
+   hidden    bool     Optional. Removes the project from the page and its
+                      deep link. Also works on a category. Delete to restore.
    cover     object   See IMAGES below. Omit for a generated fallback plate.
    links     array    [{ label, href }] — buttons in the detail view.
    body      array    The write-up. See BLOCKS below.
@@ -122,6 +124,7 @@ window.WORK = {
       id: 'software',
       label: 'Software Engineering',
       blurb: 'Full-stack and applied systems work.',
+      hidden: true,   // not shown at all; delete this line to bring back the locked placeholder
       locked: true,
       lockedNote: 'Being reworked — not part of this preview.'
     },
@@ -129,6 +132,7 @@ window.WORK = {
       id: 'games',
       label: 'Game Programming',
       blurb: 'Gameplay systems, tooling, and shipped titles.',
+      hidden: true,   // not shown at all; delete this line to bring back the locked placeholder
       locked: true,
       lockedNote: 'Being reworked — not part of this preview.'
     },
@@ -163,7 +167,7 @@ window.WORK = {
         },
         {
           type: 'p',
-          text: 'From April 2024 to May 2025 I was **Lead Programmer & Technical Artist**, working across gameplay, tools, and environment optimization. The tech art side is written up in *The Graphics / Technical Art of Unsent*.'
+          text: 'I was Lead Programmer and Technical Artist from April 2024 to May 2025. That meant gameplay code and tools at first, and later a lot of performance work. The tech art side has its own write-up, *The Graphics / Technical Art of Unsent*.'
         },
         { type: 'h', text: 'Role & Responsibilities' },
         {
@@ -182,6 +186,7 @@ window.WORK = {
     {
       id: 'cie-optimization',
       category: 'graphics',
+      hidden: true,   // delete to show this page again
       title: 'Shader Optimization at the Center for Israel Education',
       summary: 'Refactored legacy shaders to boost real-time rendering performance by 31% on resource-constrained hardware.',
       year: '2024 — 2025',
@@ -192,22 +197,22 @@ window.WORK = {
         { type: 'h', text: 'Overview' },
         {
           type: 'p',
-          text: 'From December 2024 to July 2025 I was a graphics and optimization intern at the **Center for Israel Education**. The project had to run on resource-constrained hardware, and legacy shaders written by a previous engineer were holding the frame rate back.'
+          text: 'From December 2024 to July 2025 I was a graphics and optimization intern at the Center for Israel Education. The project had to run on resource-constrained hardware, and legacy shaders written by a previous engineer were holding the frame rate back.'
         },
         { type: 'h', text: 'What I did' },
         {
           type: 'ul',
           items: [
-            '**Found the bottleneck in RenderDoc.** Stepping through a frame showed the legacy shaders sampling four textures per pixel, three of them grayscale masks.',
-            '**Packed the masks into one texture.** The three grayscale masks went into the R, G and B channels of a single texture, which cut the texture samples per pixel in half for everything using those shaders.',
-            '**Documented the fix.** I worked with cross-functional team leads to write up the optimization and standardize asset performance guidelines, so new content would not reintroduce the problem.'
+            'I stepped through a frame in RenderDoc and found the legacy shaders sampling four textures per pixel. Three of them were grayscale masks.',
+            'I packed those three masks into the R, G and B channels of one texture, which halved the texture samples per pixel for everything using those shaders.',
+            'I wrote the fix up with the team leads and helped turn it into asset performance guidelines, so new content wouldn’t bring the problem back.'
           ]
         },
         { type: 'h', text: 'Results' },
         {
           type: 'ul',
           items: [
-            '**31% better real-time rendering performance**, measured on the target hardware.'
+            'Rendering performance went up 31%, measured on the target hardware.'
           ]
         }
       ]
@@ -294,7 +299,7 @@ window.WORK = {
         { type: 'h', text: 'Under the Hood: Building a Real-Time Shader Playground' },
         {
           type: 'p',
-          text: 'Building a visual scripting tool for the iPad requires balancing a complex data model with an intuitive, highly tactile user interface. I designed and built the core myself: the node graph, the MSL code generator, and the asynchronous compile pipeline. Apple encouraged AI assistance this year, and I used an agentic workflow where it saved the most time, mostly on the SwiftUI interface, which is not my strongest area.'
+          text: 'Building a visual scripting tool for the iPad requires balancing a complex data model with an intuitive, highly tactile user interface. I designed and built the core myself: the node graph, the MSL code generator, and the compile pipeline. Apple was open to AI assistance this year, so I used an agentic workflow where it saved me the most time. That was mostly the SwiftUI interface, which honestly isn’t my strong suit.'
         },
         {
           type: 'image',
@@ -360,7 +365,7 @@ window.WORK = {
         },
         {
           type: 'p',
-          text: 'The biggest lesson from working with AI tools: don’t let them test their own work. The generated tests passed but missed real interactions, so I tested the tricky cases by hand.'
+          text: 'The main thing I learned about AI tools: don’t let them test their own work. Its tests passed and still missed real interactions, so I ended up testing the tricky cases by hand.'
         },
 
         { type: 'h', text: 'Sparking Creativity' },
@@ -423,11 +428,11 @@ window.WORK = {
           body: [
             {
               type: 'p',
-              text: 'Glass bottles are among the many human items that make up the world of Reel Tiny. The art team asked for a fun-house feel on the glass. I read that as distortion, and my first pass warped the background based on the viewing angle. When I showed it to them, it wasn’t what they meant. I asked for references, and it turned out they wanted the glass to actually magnify what’s behind it, the way real curved glass does, instead of reading as tinted plastic with a shine on it. Now I ask for a reference before building, not after.'
+              text: 'Glass bottles are among the many human items that make up the world of Reel Tiny. The art team asked for a fun-house feel on the glass. I heard “distortion,” so my first pass warped the background based on the viewing angle. I showed it to them and it wasn’t what they meant. Once I asked for references it clicked: they wanted the glass to magnify what’s behind it, the way real curved glass does, instead of reading as tinted plastic with a shine on it. These days I ask for references before I build anything.'
             },
             {
               type: 'p',
-              text: 'Magnification sounds like a small ask — after all, URP gives you transparency for free. However, what it doesn’t give you is optics, and my distortion approach couldn’t get there in a way that taught me more than if it had just worked.'
+              text: 'Magnification sounds like a small ask. URP gives you transparency for free. What it doesn’t give you is optics, and it turned out my distortion approach couldn’t produce real magnification at all. That failure taught me more than a success would have.'
             },
 
             { type: 'h', text: 'Under the hood' },
@@ -520,7 +525,7 @@ window.WORK = {
             },
             {
               type: 'p',
-              text: 'There was a second reason. Both of our artists came from Unreal and were used to its stacked-map, roughness-based workflow. Rather than retrain them on Unity’s smoothness-based Lit shader, I built the master shader to take textures the Unreal way, and it became the standard master material for the game’s environment art. The fish, covered here, are where it has to do the most.'
+              text: 'There was another reason. Both of our artists came from Unreal, where they were used to packed stacked maps and roughness. Unity’s Lit shader wants smoothness instead. I didn’t want to retrain them, so I made the master shader take textures the Unreal way, and it became the standard material for the game’s environment art. This post is about the fish because that’s where it does the most work.'
             },
 
             { type: 'h', text: 'Under the hood' },
@@ -666,11 +671,11 @@ window.WORK = {
           body: [
             {
               type: 'p',
-              text: 'Unsent is a physics platformer, so framerate isn’t a comfort feature. When frame time wobbles, jumps land differently than the player expected and they blame the controls. Getting the whole game to a stable 60 on our minimum target, the **Steam Deck**, and on consoles meant profiling every level and fixing whatever that particular level was doing wrong.'
+              text: 'Unsent is a physics platformer, so framerate isn’t a comfort feature. When frame time wobbles, jumps land differently than the player expected and they blame the controls. Getting the whole game to a stable 60 on the Steam Deck, our minimum target, and on consoles meant profiling every level and fixing whatever that particular level was doing wrong.'
             },
             {
               type: 'p',
-              text: '**My part:** I led this pass. I built the profiling setup, diagnosed the bottlenecks, and planned and carried out the geometry fixes below.'
+              text: 'I led this pass, from setting up the profiling to rebuilding the geometry.'
             },
             {
               type: 'p',
@@ -687,7 +692,7 @@ window.WORK = {
             { type: 'h', text: 'Under the hood' },
             {
               type: 'p',
-              text: 'Before touching anything, I made the captures reproducible. I placed camera splines through the worst spots I found with `stat unit` and recorded Unreal Insights traces along them, so every fix was measured on the same path. Insights and RenderDoc ended up describing the same problem from opposite ends.'
+              text: 'First I needed captures I could repeat. I ran `stat unit` to find the worst spots, laid a camera spline through each one, and recorded Unreal Insights traces along the splines. That way every fix got measured on the exact same path. Insights and RenderDoc ended up describing the same problem from opposite ends.'
             },
             {
               type: 'ul',
@@ -735,7 +740,7 @@ window.WORK = {
             },
             {
               type: 'p',
-              text: 'The part that didn’t stick on its own was instancing. Artists kept placing new props as individual actors, and written documentation only went so far. Next time I’d catch it with a validation check instead of a reminder.'
+              text: 'One thing didn’t stick. Artists kept dropping new props in as individual actors, and a doc reminding them to instance only helped so much. If I did it again, I’d write a check that flags repeated props that aren’t instanced instead of relying on people to remember.'
             }
           ]
         },
@@ -751,7 +756,7 @@ window.WORK = {
             },
             {
               type: 'p',
-              text: '**My part:** I profiled the problem, proposed the hybrid bake and demoed it to the art team to get their buy-in, and built the light-baking tool below so artists could fix bake issues quickly.'
+              text: 'I did the profiling and pitched the hybrid bake. The art team wanted to see it before agreeing, so I put together a demo. I also built the light-baking tool further down.'
             },
             {
               type: 'p',
@@ -795,7 +800,7 @@ window.WORK = {
             },
             {
               type: 'p',
-              text: 'Getting the bake to look right was the hard part. Most problems came from Unreal’s auto-generated lightmap UVs: the padding between islands was too small for the resolution a mesh ended up baking at, so light bled across seams and shadows came out blotchy. Finding out used to mean rebuilding the whole level.'
+              text: 'Getting the bake to look right took longer than switching to it. Most of the problems traced back to Unreal’s auto-generated lightmap UVs. The padding between UV islands was too small for the resolution a mesh actually baked at, so light bled across seams and shadows came out blotchy. And checking a fix meant rebuilding the whole level.'
             },
             {
               type: 'video',
@@ -809,11 +814,11 @@ window.WORK = {
             { type: 'h', text: 'Keeping the grass' },
             {
               type: 'p',
-              text: 'The outdoor level had a lot of grass, and one of our artists wanted to keep all of it. For them, cutting it meant losing what made the space feel alive, and that was fair. It was also costing us frame time on the Steam Deck, where smooth platforming came first. Instead of just cutting it, I sat down with them, showed them the profile so we were looking at the same numbers, and asked what the grass was actually doing for the scene.'
+              text: 'The outdoor level had a lot of grass, and one of our artists wanted to keep every blade of it. Cutting it would have made the space feel dead, and they weren’t wrong. But it was costing frame time on the Steam Deck, and smooth platforming came first. So I sat down with them, pulled up the profile so we were looking at the same numbers, and asked what the grass was actually doing for the scene.'
             },
             {
               type: 'p',
-              text: 'It mattered most near the player. So we kept it, tied the density to the game’s performance mode, and only animated grass close to the player with World Position Offset, so distant grass stopped paying for animation. Since then, we look at cost together early, before anyone has spent a week on something.'
+              text: 'Mostly it mattered near the player. We kept it, scaled the density with the game’s performance mode, and turned off the World Position Offset animation past a short distance. Grass in the background doesn’t need to sway. After that we started talking about cost earlier, before anyone sank a week into something.'
             },
 
             { type: 'h', text: 'Results' },

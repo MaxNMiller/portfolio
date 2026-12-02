@@ -48,6 +48,13 @@
     return !!(cat && cat.locked);
   }
 
+  // `hidden: true` on a project or its category removes it from the page
+  // entirely, including deep links. Delete the line to bring it back.
+  function isHidden(project) {
+    var cat = DATA.categories.filter(function (c) { return c.id === project.category; })[0];
+    return !!(project.hidden || (cat && cat.hidden));
+  }
+
   function prefersReducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
@@ -389,7 +396,7 @@
 
   function openProject(id) {
     var project = find(id);
-    if (!project || project.status === 'wip') return;
+    if (!project || project.status === 'wip' || isHidden(project)) return;
     if (isLocked(project.category)) return;   // locked sections stay sealed
     closeProject(true);
     var node = buildDetail(project);
@@ -416,12 +423,12 @@
     var mount = document.getElementById('workMount');
     if (!mount) return;
 
-    var live = DATA.projects;
+    var live = DATA.projects.filter(function (p) { return !isHidden(p); });
     var frag = document.createDocumentFragment();
 
     // Locked sections sort to the bottom so the open work leads the page.
     // Remove `locked` from the category and it returns to its authored spot.
-    var ordered = DATA.categories.map(function (c, i) { return { cat: c, i: i }; })
+    var ordered = DATA.categories.filter(function (c) { return !c.hidden; }).map(function (c, i) { return { cat: c, i: i }; })
       .sort(function (a, b) {
         return (a.cat.locked ? 1 : 0) - (b.cat.locked ? 1 : 0) || a.i - b.i;
       })
