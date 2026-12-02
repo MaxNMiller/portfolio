@@ -267,6 +267,220 @@ window.WORK = {
     /* ------------------------------------------------------------- graphics */
 
     {
+      id: 'unsent-tech-art',
+      category: 'graphics',
+      title: 'The Graphics / Technical Art of Unsent',
+      summary: 'Two optimization passes that got a physics platformer to a locked 60 FPS: a geometry rebuild around instancing and HLOD proxies, and a move off fully dynamic lighting onto a hybrid bake.',
+      year: '2024 — 2025',
+      role: 'Lead Programmer & Technical Artist',
+      org: 'SlimeWare Games',
+      featured: true,
+      links: [{ label: 'Steam page', href: 'https://store.steampowered.com/app/3621930/Unsent/' }],
+      stack: ['Unreal Engine 5.4', 'Unreal Insights', 'RenderDoc', 'GPU Lightmass', 'Technical Art'],
+      cover: {
+        src:   'img/projects/covers/unsent-cover.jpg',
+        alt:   'Unsent key art — a heart-headed mailman running through a warehouse of boxes',
+        fit:   'contain',
+        ratio: '460 / 215'
+      },
+
+      posts: [
+
+        {
+          id: 'level-optimization',
+          title: 'Optimizing a level in Unsent',
+          dek: 'Every box in the yard was its own draw call. There were a lot of boxes.',
+          body: [
+            {
+              type: 'p',
+              text: 'Unsent is a physics platformer, so framerate isn’t a comfort feature. When frame time wobbles, jumps land differently than the player expected and they blame the controls. Getting the whole game to a stable 60 on the Steam Deck, our minimum target, and on consoles meant profiling every level and fixing whatever that particular level was doing wrong.'
+            },
+            {
+              type: 'p',
+              text: 'I led this pass, from setting up the profiling to rebuilding the geometry.'
+            },
+            {
+              type: 'p',
+              text: 'The mailman license obstacle course was the worst of them, which makes it the useful one to write about. This level is covered in stacked boxes, pallet bridges, and a floor covered in garbage bag which is nice to look at but very expensive to draw.'
+            },
+            {
+              type: 'image',
+              src: 'img/projects/covers/unsent-cardboard-yard-1200.jpg',
+              alt: 'The Cardboard Yard — the player standing on a box surrounded by stacked cardboard walls, pallet bridges and scattered garbage bags',
+              caption: 'The Cardboard Yard. Every box, plank and garbage bag in this shot started out as its own draw call.',
+              fit: 'cover'
+            },
+
+            { type: 'h', text: 'Under the hood' },
+            {
+              type: 'p',
+              text: 'First I needed captures I could repeat. I ran `stat unit` to find the worst spots, laid a camera spline through each one, and recorded Unreal Insights traces along the splines. That way every fix got measured on the exact same path. Insights and RenderDoc ended up describing the same problem from opposite ends.'
+            },
+            {
+              type: 'ul',
+              items: [
+                '**Both threads were pinned.** Insights traces showed the Game Thread and Render Thread saturated, with occlusion culling and state setup burning most of the budget across thousands of individual box and trash bag actors.',
+                '**Every prop was its own draw call.** Stepping through a frame in RenderDoc made the cause obvious. Each box, each pallet plank, each trash bag issued its own call, and the state changes between them stalled the GPU while the CPU fell behind trying to feed it.'
+              ]
+            },
+
+            { type: 'h', text: 'Deep dive: HISM, HLODs, and culling' },
+            {
+              type: 'p',
+              text: 'Almost everything in the yard is the same handful of meshes repeated, which is the good news, because Unreal already has answers for repetition. I rebuilt the level’s geometry around three of them, in this order:'
+            },
+            {
+              type: 'steps',
+              items: [
+                {
+                  title: 'Instanced the repeated clutter',
+                  text: 'The trash bags and the tiling cardboard floor became Hierarchical Instanced Static Mesh components. That collapsed hundreds of separate draw calls into a handful of instanced batches, and hardware distance culling came along for free.'
+                },
+                {
+                  title: 'Merged the background into HLOD proxies',
+                  text: 'The cardboard walls around the perimeter and the city buildings behind them never change from where the player stands. Unreal’s HLOD system merges those clusters into single proxy meshes with atlased textures, which cut polygon count and draw calls for everything in the distance.'
+                },
+                {
+                  title: 'Culled the small debris early',
+                  text: 'Cull Distance Volumes stop the trash bags and box fragments from rendering past a set threshold. The player is looking at the jump in front of them, not at a bag thirty meters back, so nobody has ever caught the pop.'
+                }
+              ]
+            },
+
+            { type: 'h', text: 'Results' },
+            {
+              type: 'ul',
+              items: [
+                '**Draw calls fell by roughly 4x** across the courtyard, which took the Render Thread out of the bottleneck entirely.',
+                '**Triangle count halved** on the wide camera angles, almost all of it from the HLOD proxies sitting in the background.',
+                '**The level holds 60 FPS**, and the platforming got back the responsiveness it needed.'
+              ]
+            },
+            {
+              type: 'p',
+              text: 'None of this is clever. It’s the standard Unreal toolset applied in a sensible order, and the only reason we knew which order was the profiling. The real win is that once the Cardboard Yard was sorted we had a pipeline, and every other level in Unsent got the same treatment without the guesswork.'
+            },
+            {
+              type: 'p',
+              text: 'One thing didn’t stick. Artists kept dropping new props in as individual actors, and a doc reminding them to instance only helped so much. If I did it again, I’d write a check that flags repeated props that aren’t instanced instead of relying on people to remember.'
+            }
+          ]
+        },
+
+        {
+          id: 'hybrid-baked-lighting',
+          title: 'Hybrid baked lighting in Unsent',
+          dek: 'We built the game on fully dynamic lighting, then had to undo that decision without losing the look.',
+          body: [
+            {
+              type: 'p',
+              text: 'Unsent is going for something in the neighborhood of *Psychonauts*: saturated, exaggerated, obviously not trying to be realistic. We started in Unreal 5.4 with fully dynamic lighting because it meant never waiting on a bake, and for a while that was the right call. Then the levels grew into large connected hubs and the framerate went with them, well short of 60 on the Steam Deck.'
+            },
+            {
+              type: 'p',
+              text: 'I did the profiling and pitched the hybrid bake. The art team wanted to see it before agreeing, so I put together a demo. I also built the light-baking tool further down.'
+            },
+            {
+              type: 'p',
+              text: 'The question was how much of the look we would have to trade away. The answer turned out to be none of it.'
+            },
+
+            { type: 'h', text: 'Under the hood' },
+            {
+              type: 'p',
+              text: 'Profiling across the whole game kept landing on the same two costs.'
+            },
+            {
+              type: 'ul',
+              items: [
+                '**Shadow depth was eating the frame.** Cascaded Shadow Maps were being recalculated every frame for thousands of environment pieces that hadn’t moved since the day we placed them.',
+                '**The point lights stacked up.** Stylized levels want a lot of small lights to pick the platforming route out of the scene, and evaluated dynamically they overlapped into real overdraw.'
+              ]
+            },
+
+            { type: 'h', text: 'Deep dive: the hybrid bake' },
+            {
+              type: 'p',
+              text: 'Almost none of our geometry moves. The ground, the towers, and the big obstacles are all static, and we were paying real-time shadow cost on every one of them. So we moved the game onto Unreal 5.4’s GPU Lightmass and split the lighting in two.'
+            },
+            {
+              type: 'steps',
+              items: [
+                {
+                  title: 'Core lights went from `Movable` to `Stationary`',
+                  text: 'The primary directional light and the level point lights now bake soft shadows and global illumination into the static geometry once, instead of projecting them every frame.'
+                },
+                {
+                  title: 'Dynamic shadows are reserved for things that actually move',
+                  text: 'The player and the moving physics props still cast Cascaded Shadow Maps. The stationary lights blend those over the baked environment, so a moving object still reads as grounded.'
+                },
+                {
+                  title: 'Volumetric Lightmaps keep dynamic objects in the same world as the level',
+                  text: 'Dialing in the Volumetric Lightmap density means the protagonist and the props pick up the level’s bounce color from 3D light probes as they move, rather than from real-time raycasting.'
+                }
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Getting the bake to look right took longer than switching to it. Most of the problems traced back to Unreal’s auto-generated lightmap UVs. The padding between UV islands was too small for the resolution a mesh actually baked at, so light bled across seams and shadows came out blotchy. And checking a fix meant rebuilding the whole level.'
+            },
+            {
+              type: 'video',
+              src: 'video/unsent-lightmap-tool.mp4',
+              poster: 'img/projects/covers/unsent-lightmap-tool-poster.jpg',
+              ratio: '1280 / 622',
+              wide: true,
+              caption: 'An editor utility widget I built for the lighting pass. Select one mesh, override its lightmap resolution, and test bake just that mesh instead of rebuilding the level, with Unreal’s Lightmap Density view mode showing the result immediately. Here the plant pot goes from an average resolution of 16 to 64.'
+            },
+
+            { type: 'h', text: 'Keeping the grass' },
+            {
+              type: 'p',
+              text: 'The outdoor level had a lot of grass, and one of our artists wanted to keep every blade of it. Cutting it would have made the space feel dead, and they weren’t wrong. But it was costing frame time on the Steam Deck, and smooth platforming came first. So I sat down with them, pulled up the profile so we were looking at the same numbers, and asked what the grass was actually doing for the scene.'
+            },
+            {
+              type: 'p',
+              text: 'Mostly it mattered near the player. We kept it, scaled the density with the game’s performance mode, and turned off the World Position Offset animation past a short distance. Grass in the background doesn’t need to sway. After that we started talking about cost earlier, before anyone sank a week into something.'
+            },
+
+            { type: 'h', text: 'Results' },
+            {
+              type: 'image',
+              src: 'img/projects/covers/unsent-statgpu-before-1600.jpg',
+              alt: 'stat gpu before the bake: 15.64 ms GPU total, with Shadow Depths at 2.94 ms, Shadow Projection at 1.12 ms and dynamic Lights at 0.71 ms',
+              caption: 'Before, fully dynamic lighting: 15.6 ms GPU. Shadow Depths alone is 2.9 ms. RTX 3060 at 2K, editor capture.',
+              fit: 'contain',
+              ratio: '1600 / 940',
+              wide: true
+            },
+            {
+              type: 'image',
+              src: 'img/projects/covers/unsent-statgpu-after-1600.jpg',
+              alt: 'stat gpu after the hybrid bake: 9.34 ms GPU total, with Shadow Depths, Shadow Projection and Lights no longer in the top costs',
+              caption: 'After the hybrid bake, same view: 9.3 ms GPU. Shadow Depths, Shadow Projection and dynamic Lights drop out of the list; distance fields rise about 1.6 ms. RTX 3060 at 2K, editor capture.',
+              fit: 'contain',
+              ratio: '1600 / 940',
+              wide: true
+            },
+            {
+              type: 'ul',
+              items: [
+                '**Shadow depth evaluation dropped by over 70%** across the major hub worlds.',
+                '**The bake bought us art control we didn’t have before.** Lightmass let us push color bounce further than dynamic GI ever gave us, and that exaggerated bounce is most of what sells the look.',
+                '**60 FPS, stable.**'
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Baked lighting gets treated as the old way of doing things, and going back to it after building the game dynamically felt like a step backwards right up until we saw the first bake. Keeping the static half cheap and spending the budget only on what genuinely moves turned out to be both faster and better looking.'
+            }
+          ]
+        }
+
+      ]
+    },
+
+    {
       id: 'forge-learn-metal',
       category: 'graphics',
       title: 'Forge: Learn Metal',
@@ -638,219 +852,6 @@ window.WORK = {
             {
               type: 'p',
               text: 'I keep thinking about how well this would work on environment content. Modular kits break in predictable ways: pivots off the snap point, dimensions off the grid, unfrozen transforms, badly named collision, material slots that don’t match the library. All of that can be checked before export. The one thing I’d add is a suggested fix, where the tool proposes the closest valid name and the artist accepts it with a click. Still a human decision, just less typing.'
-            }
-          ]
-        }
-
-      ]
-    },
-
-    {
-      id: 'unsent-tech-art',
-      category: 'graphics',
-      title: 'The Graphics / Technical Art of Unsent',
-      summary: 'Two optimization passes that got a physics platformer to a locked 60 FPS: a geometry rebuild around instancing and HLOD proxies, and a move off fully dynamic lighting onto a hybrid bake.',
-      year: '2024 — 2025',
-      role: 'Lead Programmer & Technical Artist',
-      org: 'SlimeWare Games',
-      links: [{ label: 'Steam page', href: 'https://store.steampowered.com/app/3621930/Unsent/' }],
-      stack: ['Unreal Engine 5.4', 'Unreal Insights', 'RenderDoc', 'GPU Lightmass', 'Technical Art'],
-      cover: {
-        src:   'img/projects/covers/unsent-cover.jpg',
-        alt:   'Unsent key art — a heart-headed mailman running through a warehouse of boxes',
-        fit:   'contain',
-        ratio: '460 / 215'
-      },
-
-      posts: [
-
-        {
-          id: 'level-optimization',
-          title: 'Optimizing a level in Unsent',
-          dek: 'Every box in the yard was its own draw call. There were a lot of boxes.',
-          body: [
-            {
-              type: 'p',
-              text: 'Unsent is a physics platformer, so framerate isn’t a comfort feature. When frame time wobbles, jumps land differently than the player expected and they blame the controls. Getting the whole game to a stable 60 on the Steam Deck, our minimum target, and on consoles meant profiling every level and fixing whatever that particular level was doing wrong.'
-            },
-            {
-              type: 'p',
-              text: 'I led this pass, from setting up the profiling to rebuilding the geometry.'
-            },
-            {
-              type: 'p',
-              text: 'The mailman license obstacle course was the worst of them, which makes it the useful one to write about. This level is covered in stacked boxes, pallet bridges, and a floor covered in garbage bag which is nice to look at but very expensive to draw.'
-            },
-            {
-              type: 'image',
-              src: 'img/projects/covers/unsent-cardboard-yard-1200.jpg',
-              alt: 'The Cardboard Yard — the player standing on a box surrounded by stacked cardboard walls, pallet bridges and scattered garbage bags',
-              caption: 'The Cardboard Yard. Every box, plank and garbage bag in this shot started out as its own draw call.',
-              fit: 'cover'
-            },
-
-            { type: 'h', text: 'Under the hood' },
-            {
-              type: 'p',
-              text: 'First I needed captures I could repeat. I ran `stat unit` to find the worst spots, laid a camera spline through each one, and recorded Unreal Insights traces along the splines. That way every fix got measured on the exact same path. Insights and RenderDoc ended up describing the same problem from opposite ends.'
-            },
-            {
-              type: 'ul',
-              items: [
-                '**Both threads were pinned.** Insights traces showed the Game Thread and Render Thread saturated, with occlusion culling and state setup burning most of the budget across thousands of individual box and trash bag actors.',
-                '**Every prop was its own draw call.** Stepping through a frame in RenderDoc made the cause obvious. Each box, each pallet plank, each trash bag issued its own call, and the state changes between them stalled the GPU while the CPU fell behind trying to feed it.'
-              ]
-            },
-
-            { type: 'h', text: 'Deep dive: HISM, HLODs, and culling' },
-            {
-              type: 'p',
-              text: 'Almost everything in the yard is the same handful of meshes repeated, which is the good news, because Unreal already has answers for repetition. I rebuilt the level’s geometry around three of them, in this order:'
-            },
-            {
-              type: 'steps',
-              items: [
-                {
-                  title: 'Instanced the repeated clutter',
-                  text: 'The trash bags and the tiling cardboard floor became Hierarchical Instanced Static Mesh components. That collapsed hundreds of separate draw calls into a handful of instanced batches, and hardware distance culling came along for free.'
-                },
-                {
-                  title: 'Merged the background into HLOD proxies',
-                  text: 'The cardboard walls around the perimeter and the city buildings behind them never change from where the player stands. Unreal’s HLOD system merges those clusters into single proxy meshes with atlased textures, which cut polygon count and draw calls for everything in the distance.'
-                },
-                {
-                  title: 'Culled the small debris early',
-                  text: 'Cull Distance Volumes stop the trash bags and box fragments from rendering past a set threshold. The player is looking at the jump in front of them, not at a bag thirty meters back, so nobody has ever caught the pop.'
-                }
-              ]
-            },
-
-            { type: 'h', text: 'Results' },
-            {
-              type: 'ul',
-              items: [
-                '**Draw calls fell by roughly 4x** across the courtyard, which took the Render Thread out of the bottleneck entirely.',
-                '**Triangle count halved** on the wide camera angles, almost all of it from the HLOD proxies sitting in the background.',
-                '**The level holds 60 FPS**, and the platforming got back the responsiveness it needed.'
-              ]
-            },
-            {
-              type: 'p',
-              text: 'None of this is clever. It’s the standard Unreal toolset applied in a sensible order, and the only reason we knew which order was the profiling. The real win is that once the Cardboard Yard was sorted we had a pipeline, and every other level in Unsent got the same treatment without the guesswork.'
-            },
-            {
-              type: 'p',
-              text: 'One thing didn’t stick. Artists kept dropping new props in as individual actors, and a doc reminding them to instance only helped so much. If I did it again, I’d write a check that flags repeated props that aren’t instanced instead of relying on people to remember.'
-            }
-          ]
-        },
-
-        {
-          id: 'hybrid-baked-lighting',
-          title: 'Hybrid baked lighting in Unsent',
-          dek: 'We built the game on fully dynamic lighting, then had to undo that decision without losing the look.',
-          body: [
-            {
-              type: 'p',
-              text: 'Unsent is going for something in the neighborhood of *Psychonauts*: saturated, exaggerated, obviously not trying to be realistic. We started in Unreal 5.4 with fully dynamic lighting because it meant never waiting on a bake, and for a while that was the right call. Then the levels grew into large connected hubs and the framerate went with them, well short of 60 on the Steam Deck.'
-            },
-            {
-              type: 'p',
-              text: 'I did the profiling and pitched the hybrid bake. The art team wanted to see it before agreeing, so I put together a demo. I also built the light-baking tool further down.'
-            },
-            {
-              type: 'p',
-              text: 'The question was how much of the look we would have to trade away. The answer turned out to be none of it.'
-            },
-
-            { type: 'h', text: 'Under the hood' },
-            {
-              type: 'p',
-              text: 'Profiling across the whole game kept landing on the same two costs.'
-            },
-            {
-              type: 'ul',
-              items: [
-                '**Shadow depth was eating the frame.** Cascaded Shadow Maps were being recalculated every frame for thousands of environment pieces that hadn’t moved since the day we placed them.',
-                '**The point lights stacked up.** Stylized levels want a lot of small lights to pick the platforming route out of the scene, and evaluated dynamically they overlapped into real overdraw.'
-              ]
-            },
-
-            { type: 'h', text: 'Deep dive: the hybrid bake' },
-            {
-              type: 'p',
-              text: 'Almost none of our geometry moves. The ground, the towers, and the big obstacles are all static, and we were paying real-time shadow cost on every one of them. So we moved the game onto Unreal 5.4’s GPU Lightmass and split the lighting in two.'
-            },
-            {
-              type: 'steps',
-              items: [
-                {
-                  title: 'Core lights went from `Movable` to `Stationary`',
-                  text: 'The primary directional light and the level point lights now bake soft shadows and global illumination into the static geometry once, instead of projecting them every frame.'
-                },
-                {
-                  title: 'Dynamic shadows are reserved for things that actually move',
-                  text: 'The player and the moving physics props still cast Cascaded Shadow Maps. The stationary lights blend those over the baked environment, so a moving object still reads as grounded.'
-                },
-                {
-                  title: 'Volumetric Lightmaps keep dynamic objects in the same world as the level',
-                  text: 'Dialing in the Volumetric Lightmap density means the protagonist and the props pick up the level’s bounce color from 3D light probes as they move, rather than from real-time raycasting.'
-                }
-              ]
-            },
-            {
-              type: 'p',
-              text: 'Getting the bake to look right took longer than switching to it. Most of the problems traced back to Unreal’s auto-generated lightmap UVs. The padding between UV islands was too small for the resolution a mesh actually baked at, so light bled across seams and shadows came out blotchy. And checking a fix meant rebuilding the whole level.'
-            },
-            {
-              type: 'video',
-              src: 'video/unsent-lightmap-tool.mp4',
-              poster: 'img/projects/covers/unsent-lightmap-tool-poster.jpg',
-              ratio: '1280 / 622',
-              wide: true,
-              caption: 'An editor utility widget I built for the lighting pass. Select one mesh, override its lightmap resolution, and test bake just that mesh instead of rebuilding the level, with Unreal’s Lightmap Density view mode showing the result immediately. Here the plant pot goes from an average resolution of 16 to 64.'
-            },
-
-            { type: 'h', text: 'Keeping the grass' },
-            {
-              type: 'p',
-              text: 'The outdoor level had a lot of grass, and one of our artists wanted to keep every blade of it. Cutting it would have made the space feel dead, and they weren’t wrong. But it was costing frame time on the Steam Deck, and smooth platforming came first. So I sat down with them, pulled up the profile so we were looking at the same numbers, and asked what the grass was actually doing for the scene.'
-            },
-            {
-              type: 'p',
-              text: 'Mostly it mattered near the player. We kept it, scaled the density with the game’s performance mode, and turned off the World Position Offset animation past a short distance. Grass in the background doesn’t need to sway. After that we started talking about cost earlier, before anyone sank a week into something.'
-            },
-
-            { type: 'h', text: 'Results' },
-            {
-              type: 'image',
-              src: 'img/projects/covers/unsent-statgpu-before-1600.jpg',
-              alt: 'stat gpu before the bake: 15.64 ms GPU total, with Shadow Depths at 2.94 ms, Shadow Projection at 1.12 ms and dynamic Lights at 0.71 ms',
-              caption: 'Before, fully dynamic lighting: 15.6 ms GPU. Shadow Depths alone is 2.9 ms. RTX 3060 at 2K, editor capture.',
-              fit: 'contain',
-              ratio: '1600 / 940',
-              wide: true
-            },
-            {
-              type: 'image',
-              src: 'img/projects/covers/unsent-statgpu-after-1600.jpg',
-              alt: 'stat gpu after the hybrid bake: 9.34 ms GPU total, with Shadow Depths, Shadow Projection and Lights no longer in the top costs',
-              caption: 'After the hybrid bake, same view: 9.3 ms GPU. Shadow Depths, Shadow Projection and dynamic Lights drop out of the list; distance fields rise about 1.6 ms. RTX 3060 at 2K, editor capture.',
-              fit: 'contain',
-              ratio: '1600 / 940',
-              wide: true
-            },
-            {
-              type: 'ul',
-              items: [
-                '**Shadow depth evaluation dropped by over 70%** across the major hub worlds.',
-                '**The bake bought us art control we didn’t have before.** Lightmass let us push color bounce further than dynamic GI ever gave us, and that exaggerated bounce is most of what sells the look.',
-                '**60 FPS, stable.**'
-              ]
-            },
-            {
-              type: 'p',
-              text: 'Baked lighting gets treated as the old way of doing things, and going back to it after building the game dynamically felt like a step backwards right up until we saw the first bake. Keeping the static half cheap and spending the budget only on what genuinely moves turned out to be both faster and better looking.'
             }
           ]
         }
