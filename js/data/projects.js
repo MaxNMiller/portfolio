@@ -731,6 +731,24 @@ window.WORK = {
 
             { type: 'h', text: 'Results' },
             {
+              type: 'image',
+              src: 'img/projects/covers/unsent-statgpu-before-1600.jpg',
+              alt: 'stat gpu before the bake: 15.64 ms GPU total, with Shadow Depths at 2.94 ms, Shadow Projection at 1.12 ms and dynamic Lights at 0.71 ms',
+              caption: 'Before, fully dynamic lighting: 15.6 ms GPU. Shadow Depths alone is 2.9 ms. RTX 3060 at 2K, editor capture.',
+              fit: 'contain',
+              ratio: '1600 / 940',
+              wide: true
+            },
+            {
+              type: 'image',
+              src: 'img/projects/covers/unsent-statgpu-after-1600.jpg',
+              alt: 'stat gpu after the hybrid bake: 9.34 ms GPU total, with Shadow Depths, Shadow Projection and Lights no longer in the top costs',
+              caption: 'After the hybrid bake, same view: 9.3 ms GPU. Shadow Depths, Shadow Projection and dynamic Lights drop out of the list; distance fields rise about 1.6 ms. RTX 3060 at 2K, editor capture.',
+              fit: 'contain',
+              ratio: '1600 / 940',
+              wide: true
+            },
+            {
               type: 'ul',
               items: [
                 '**Shadow depth evaluation dropped by over 70%** across the major hub worlds.',
