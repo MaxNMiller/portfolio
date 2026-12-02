@@ -297,7 +297,7 @@ window.WORK = {
             },
             {
               type: 'p',
-              text: 'I led this pass, from setting up the profiling to rebuilding the geometry.'
+              text: '**My part:** I led this pass, from setting up the profiling to rebuilding the geometry.'
             },
             {
               type: 'p',
@@ -378,7 +378,7 @@ window.WORK = {
             },
             {
               type: 'p',
-              text: 'I did the profiling and pitched the hybrid bake. The art team wanted to see it before agreeing, so I put together a demo. I also built the light-baking tool further down.'
+              text: '**My part:** I did the profiling and pitched the hybrid bake. The art team wanted to see it before agreeing, so I put together a demo. I also built the light-baking tool further down.'
             },
             {
               type: 'p',
